@@ -1,0 +1,157 @@
+<!doctype html> 
+ <html lang="vi"> 
+ <head> 
+ <meta charset="utf-8"> 
+ <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"> 
+ <meta name="theme-color" content="#2f4b3c"> 
+ <title>Gia phả</title> 
+ <link rel="manifest" href="manifest.json"> 
+ <link rel="icon" href="icon.svg"> 
+ <link rel="apple-touch-icon" href="icons/icon-180.png"> 
+ <meta name="mobile-web-app-capable" content="yes"> 
+ <meta name="apple-mobile-web-app-title" content="Gia phả"> 
+ <link rel="stylesheet" href="css/style.css"> 
+ </head> 
+ <body> 
+ <header> 
+ <h1 id="title">Gia phả</h1> 
+ <button id="btnFit" type="button" title="Vừa màn hình">⤢</button> 
+ <button id="btnSettings" type="button" title="Cài đặt">⚙</button> 
+ </header> 
+
+ <p id="status" role="status" hidden></p> 
+
+ <main id="viewport"> 
+ <div id="stage"></div> 
+ <button id="btnFirst" type="button" hidden>+ Thêm người đầu tiên</button> 
+ </main> 
+
+ <dialog id="settingsDialog"> 
+ <form method="dialog"> 
+ <h2>Cài đặt</h2> 
+
+ <label class="field">Người làm root 
+ <select id="rootSelect"></select> 
+ </label> 
+ <div class="actions new-family"> 
+ <button type="button" id="btnNewFamily">+ Tạo gia phả mới</button> 
+ </div> 
+
+ <fieldset> 
+ <legend>Kiểu xem</legend> 
+ <label><input type="radio" name="orientation" value="vertical"> Dọc</label> 
+ <label><input type="radio" name="orientation" value="horizontal"> Ngang</label> 
+ </fieldset> 
+
+ <label class="switch"> 
+ <span>Hiện con/cháu gái đã lấy chồng</span> 
+ <input type="checkbox" id="showMarried" role="switch"> 
+ </label> 
+
+ <div class="actions remote-only" hidden> 
+ <button type="button" id="btnReload">Tải lại dữ liệu</button> 
+ <button type="button" id="btnPin">Nhập lại PIN</button> 
+ </div> 
+
+ <div class="actions"> 
+ <span class="spacer"></span> 
+ <button type="submit" class="primary">Đóng</button> 
+ </div> 
+ </form> 
+ </dialog> 
+
+ <dialog id="personDialog"> 
+ <form id="personForm"> 
+ <h2 id="personTitle"></h2> 
+
+ <button type="button" id="photoButton" class="photo" title="Xem ảnh gốc" hidden> 
+ <img id="photoThumb" alt="Ảnh thành viên" referrerpolicy="no-referrer"> 
+ </button> 
+ <p id="photoError" class="hint" hidden>Không tải được ảnh. Kiểm tra link và quyền chia sẻ.</p> 
+
+ <label class="field">Họ tên 
+ <input name="fullName" required autocomplete="off"> 
+ </label> 
+
+ <fieldset> 
+ <legend>Giới tính</legend> 
+ <label><input type="radio" name="gender" value="M"> Nam</label> 
+ <label><input type="radio" name="gender" value="F"> Nữ</label> 
+ </fieldset> 
+
+ <div class="row"> 
+ <label class="field">Năm sinh 
+ <input name="birth" inputmode="numeric" maxlength="10"> 
+ </label> 
+ <label class="field">Năm mất 
+ <input name="death" inputmode="numeric" maxlength="10"> 
+ </label> 
+ </div> 
+
+ <label class="check"><input type="checkbox" name="deceased"> Đã mất</label> 
+
+ <label class="field" id="otherParentField">Cha/mẹ còn lại 
+ <select name="otherParentId"></select> 
+ </label> 
+
+ <label class="field" id="orderField">Thứ tự trong anh chị em 
+ <input name="order" type="number" min="1"> 
+ </label> 
+
+ <label class="field" id="photoField">Link ảnh 
+ <input name="photo" type="url" inputmode="url" autocomplete="off" placeholder="https://…"> 
+ </label> 
+
+ <label class="field">Ghi chú 
+ <textarea name="note" rows="2"></textarea> 
+ </label> 
+
+ <label class="check"><input type="checkbox" name="isRoot"> Có trong danh sách root</label> 
+
+ <p id="shareHint" class="hint" hidden></p> 
+
+ <p id="formError" class="error" role="alert"></p> 
+
+ <div class="actions"> 
+ <button type="button" id="btnDelete" class="danger">Xoá</button> 
+ <span class="spacer"></span> 
+ <button type="button" id="btnCancel">Huỷ</button> 
+ <button type="submit" class="primary">Lưu</button> 
+ </div> 
+ </form> 
+ </dialog> 
+
+ <dialog id="photoDialog"> 
+ <div class="photo-bar"> 
+ <a id="photoLink" target="_blank" rel="noopener noreferrer">Mở link gốc</a> 
+ <button type="button" id="btnPhotoClose" title="Đóng">✕</button> 
+ </div> 
+ <div id="photoStage"> 
+ <img id="photoFull" alt="Ảnh gốc" referrerpolicy="no-referrer"> 
+ </div> 
+ </dialog> 
+
+ <dialog id="pinDialog"> 
+ <form id="pinForm"> 
+ <h2>Nhập mã PIN</h2> 
+ <label class="field">Mã PIN của gia đình 
+ <input name="pin" type="password" required autocomplete="current-password"> 
+ </label> 
+ <p id="pinError" class="error" role="alert"></p> 
+ <div class="actions"> 
+ <span class="spacer"></span> 
+ <button type="button" id="btnPinCancel">Để sau</button> 
+ <button type="submit" class="primary">Mở</button> 
+ </div> 
+ </form> 
+ </dialog> 
+
+ <script src="js/config.js"></script> 
+ <script src="js/mock-data.js"></script> 
+ <script src="js/api.js"></script> 
+ <script src="js/photo.js"></script> 
+ <script src="js/layout.js"></script> 
+ <script src="js/render.js"></script> 
+ <script src="js/app.js"></script> 
+ </body> 
+ </html> 
